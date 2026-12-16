@@ -1,0 +1,54 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class EstatePropertyOffer(models.Model):
+    _name = "estate.property.offer"
+    _description = "Real Estate Property Offer"
+
+    price = fields.Float()
+    status = fields.Selection(
+        [
+            ("accepted", "Accepted"),
+            ("refused", "Refused"),
+        ],
+        copy=False,
+    )
+    partner_id = fields.Many2one("res.partner", string="Partner", required=True)
+    property_id = fields.Many2one("estate.property", string="Property", required=True)
+
+    # Capítulo 8: campo calculado con inverse
+    validity = fields.Integer(default=7, string="Validity (days)")
+    date_deadline = fields.Date(
+        compute="_compute_date_deadline",
+        inverse="_inverse_date_deadline",
+        string="Deadline",
+    )
+
+    @api.depends("create_date", "validity")
+    def _compute_date_deadline(self):
+        for record in self:
+            start = record.create_date.date() if record.create_date else fields.Date.today()
+            record.date_deadline = fields.Date.add(start, days=record.validity)
+
+    def _inverse_date_deadline(self):
+        for record in self:
+            if record.date_deadline:
+                start = record.create_date.date() if record.create_date else fields.Date.today()
+                record.validity = (record.date_deadline - start).days
+
+    # Botones (capítulo 9)
+    def action_accept(self):
+        for offer in self:
+            if "accepted" in offer.property_id.offer_ids.mapped("status"):
+                raise UserError("An offer has already been accepted for this property.")
+            offer.status = "accepted"
+            offer.property_id.selling_price = offer.price
+            offer.property_id.buyer_id = offer.partner_id
+            offer.property_id.state = "offer_accepted"
+        return True
+
+    def action_refuse(self):
+        for offer in self:
+            offer.status = "refused"
+        return True
