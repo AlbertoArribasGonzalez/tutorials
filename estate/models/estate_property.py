@@ -1,10 +1,20 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools.float_utils import float_compare, float_is_zero
 
 
 class EstateProperty(models.Model):
     _name = "estate.property"
     _description = "Real Estate Property"
+
+    _check_expected_price = models.Constraint(
+        "CHECK(expected_price > 0)",
+        "The expected price must be strictly positive.",
+    )
+    _check_selling_price = models.Constraint(
+        "CHECK(selling_price > 0)",
+        "The selling price must be positive.",
+    )
 
     name = fields.Char(required=True)
     description = fields.Text()
@@ -92,3 +102,16 @@ class EstateProperty(models.Model):
                 raise UserError("Sold properties can't be cancelled")
             record.state = "cancelled"
         return True
+    
+    # Restricción Python (capítulo 10)
+    @api.constrains("expected_price", "selling_price")
+    def _check_selling_price_ratio(self):
+        for record in self:
+            if float_is_zero(record.selling_price, precision_digits=2):
+                continue
+            min_price = record.expected_price * 0.9
+            if float_compare(record.selling_price, min_price, precision_digits=2) < 0:
+                raise ValidationError(
+                    "The selling price cannot be lower than 90% of the expected price. "
+                    "Reduce the expected price if you want to accept this offer."
+                )
