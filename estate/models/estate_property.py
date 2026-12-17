@@ -116,3 +116,10 @@ class EstateProperty(models.Model):
                     "The selling price cannot be lower than 90% of the expected price. "
                     "Reduce the expected price if you want to accept this offer."
                 )
+                
+    # Herencia: impedir borrado (capítulo 12)
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_new_or_cancelled(self):
+        for record in self:
+            if record.state not in ("new", "cancelled"):
+                raise UserError("Only new and cancelled properties can be deleted.")
