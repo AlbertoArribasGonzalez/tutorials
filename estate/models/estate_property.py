@@ -33,6 +33,10 @@ class EstateProperty(models.Model):
             ("west", "West"),
         ]
     )
+    internal_notes = fields.Text(
+        string="Internal Notes",
+        groups="estate.estate_group_manager",
+    )
     active = fields.Boolean(default=True)
     state = fields.Selection(
         [

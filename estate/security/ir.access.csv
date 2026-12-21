@@ -1,5 +1,9 @@
 id,name,model_id,group_id/id,operation,domain
-access_estate_property,access_estate_property,estate.property,base.group_user,crud,
-access_estate_property_type,access_estate_property_type,estate.property.type,base.group_user,crud,
-access_estate_property_tag,access_estate_property_tag,estate.property.tag,base.group_user,crud,
-access_estate_property_offer,access_estate_property_offer,estate.property.offer,base.group_user,crud,
+access_estate_property_user,Property - Agent,estate.property,estate.estate_group_user,cru,"['|', ('salesperson_id', '=', user.id), ('salesperson_id', '=', False)]"
+access_estate_property_manager,Property - Manager,estate.property,estate.estate_group_manager,cru,
+access_estate_property_offer_user,Offer - Agent,estate.property.offer,estate.estate_group_user,crud,
+access_estate_property_offer_manager,Offer - Manager,estate.property.offer,estate.estate_group_manager,crud,
+access_estate_property_type_user,Type - Agent,estate.property.type,estate.estate_group_user,r,
+access_estate_property_type_manager,Type - Manager,estate.property.type,estate.estate_group_manager,crud,
+access_estate_property_tag_user,Tag - Agent,estate.property.tag,estate.estate_group_user,r,
+access_estate_property_tag_manager,Tag - Manager,estate.property.tag,estate.estate_group_manager,crud,

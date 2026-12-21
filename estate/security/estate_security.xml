@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- El privilegio: el "desplegable" de la app en la ficha del usuario -->
+    <record id="groups_privilege_real_estate" model="res.groups.privilege">
+        <field name="name">Real Estate</field>
+        <field name="category_id" ref="base.module_category_real_estate_brokerage"/>
+    </record>
+
+    <!-- Grupo Agent -->
+    <record id="estate_group_user" model="res.groups">
+        <field name="name">Agent</field>
+        <field name="privilege_id" ref="groups_privilege_real_estate"/>
+    </record>
+
+    <!-- Grupo Manager: implica al grupo Agent -->
+    <record id="estate_group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="groups_privilege_real_estate"/>
+        <field name="implied_ids" eval="[Command.link(ref('estate_group_user'))]"/>
+    </record>
+
+    <!-- El usuario admin pasa a ser Manager -->
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[Command.link(ref('estate_group_manager'))]"/>
+    </record>
+</odoo>

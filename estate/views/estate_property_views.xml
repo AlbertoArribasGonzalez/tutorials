@@ -76,8 +76,13 @@
                         </page>
                         <page string="Other Info">
                             <group>
-                                <field name="salesperson_id"/>
+                                <field name="salesperson_id"
+                                       groups="estate.estate_group_manager"/>
+                                <field name="salesperson_id"
+                                       groups="!estate.estate_group_manager"
+                                       readonly="1"/>
                                 <field name="buyer_id"/>
+                                <field name="internal_notes"/>
                             </group>
                         </page>
                     </notebook>

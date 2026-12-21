@@ -7,6 +7,7 @@
     'license': 'LGPL-3',
     'depends': ['base'],
     'data': [
+        'security/estate_security.xml',
         'security/ir.access.csv',
         'data/estate.property.type.csv',
         'views/estate_property_offer_views.xml',
