@@ -8,11 +8,6 @@ class EstatePropertyOffer(models.Model):
     _description = "Real Estate Property Offer"
     _order = "price desc"
 
-    _check_price = models.Constraint(
-        "CHECK(price > 0)",
-        "The offer price must be restrictly positive"
-    )
-
     price = fields.Float()
     status = fields.Selection(
         [
@@ -23,17 +18,17 @@ class EstatePropertyOffer(models.Model):
     )
     partner_id = fields.Many2one("res.partner", string="Partner", required=True)
     property_id = fields.Many2one("estate.property", string="Property", required=True)
-    property_type_id = fields.Many2one(
-        related="property_id.property_type_id",
-        store=True,
-    )
-
-    # Capítulo 8: campo calculado con inverse
+    property_type_id = fields.Many2one(related="property_id.property_type_id", store=True)
     validity = fields.Integer(default=7, string="Validity (days)")
     date_deadline = fields.Date(
         compute="_compute_date_deadline",
         inverse="_inverse_date_deadline",
         string="Deadline",
+    )
+
+    _check_price = models.Constraint(
+        "CHECK(price > 0)",
+        "The offer price must be strictly positive.",
     )
 
     @api.depends("create_date", "validity")
@@ -48,11 +43,21 @@ class EstatePropertyOffer(models.Model):
                 start = record.create_date.date() if record.create_date else fields.Date.today()
                 record.validity = (record.date_deadline - start).days
 
-    # Botones (capítulo 9)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            property_rec = self.env["estate.property"].browse(vals["property_id"])
+            best_price = max(property_rec.offer_ids.mapped("price"), default=0.0)
+            if float_compare(vals.get("price", 0.0), best_price, precision_digits=2) < 0:
+                raise UserError(self.env._("The offer must be higher than %s.", best_price))
+            if property_rec.state == "new":
+                property_rec.state = "offer_received"
+        return super().create(vals_list)
+
     def action_accept(self):
         for offer in self:
             if "accepted" in offer.property_id.offer_ids.mapped("status"):
-                raise UserError("An offer has already been accepted for this property.")
+                raise UserError(self.env._("An offer has already been accepted for this property."))
             offer.status = "accepted"
             offer.property_id.selling_price = offer.price
             offer.property_id.buyer_id = offer.partner_id
@@ -63,17 +68,3 @@ class EstatePropertyOffer(models.Model):
         for offer in self:
             offer.status = "refused"
         return True
-    
-    # Herencia: sobrescribir create (capítulo 12)
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            property_rec = self.env["estate.property"].browse(vals["property_id"])
-            best_price = max(property_rec.offer_ids.mapped("price"), default=0.0)
-            if float_compare(vals.get("price", 0.0), best_price, precision_digits=2) < 0:
-                raise UserError(
-                    f"The offer must be higher than {best_price:.2f}."
-                )
-            if property_rec.state == "new":
-                property_rec.state = "offer_received"
-        return super().create(vals_list)
