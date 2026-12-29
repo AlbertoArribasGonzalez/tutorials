@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_additional_fields
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_first_surname
+msgid "First surname"
+msgstr "Apellido 1"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_second_surname
+msgid "Second surname"
+msgstr "Apellido 2"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_document_type
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_document_number
+msgid "Document number"
+msgstr "Número de documento"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_company_type
+msgid "Company type"
+msgstr "Tipo de empresa"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_active_contracts
+msgid "Active contracts"
+msgstr "Contratos activos"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_management_center
+msgid "Management center"
+msgstr "Centro de gestión"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_division
+msgid "Division"
+msgstr "División"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_area
+msgid "Area"
+msgstr "Área"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_status
+msgid "Employee status"
+msgstr "Estado del empleado"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_managers
+msgid "Managers"
+msgstr "Responsables"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_short_number
+msgid "Short number"
+msgstr "Número corto"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields.selection,name:a1_additional_fields.selection__hr_employee__a1_document_type__passport
+msgid "Passport"
+msgstr "Pasaporte"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields.selection,name:a1_additional_fields.selection__hr_employee__a1_document_type__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields.selection,name:a1_additional_fields.selection__hr_employee__a1_status__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields.selection,name:a1_additional_fields.selection__hr_employee__a1_status__inactive
+msgid "Inactive"
+msgstr "No activo"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_desk_phone
+msgid "Desk phone"
+msgstr "Fijo"
+
+#. module: a1_additional_fields
+#: model:ir.model.fields,field_description:a1_additional_fields.field_hr_employee__a1_first_name
+msgid "First name"
+msgstr "Nombre"
